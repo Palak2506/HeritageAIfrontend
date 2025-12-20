@@ -7,6 +7,8 @@ import "highlight.js/styles/github-dark.css";
 
 function Chat() {
   const { newChat, prevChats } = useContext(MyContext);
+  
+
 
   return (
     <>
