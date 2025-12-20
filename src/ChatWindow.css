@@ -38,28 +38,33 @@
 }
 
 /* ================= INPUT ================= */
-
-.chatInput{
+.chatInput {
     width: 100%;
-    padding: 12px 0 16px;
+    padding: 12px 0 24px; /* Added more bottom padding for spacing */
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
-.inputBox{
-    width: 420px;   /* SMALL, CONTROLLED */
+.inputBox {
+    /* Changed from 420px to a flexible percentage with a max-width */
+    width: 90%; 
+    max-width: 800px; 
     position: relative;
+    display: flex;
+    align-items: center;
 }
 
-.inputBox input{
+.inputBox input {
     width: 100%;
-    padding: 10px 42px 10px 14px;
-    font-size: 0.9rem;
-    border-radius: 6px;
-    border: 1px solid rgba(255,255,255,0.35);
-    background-color: rgba(255,255,255,0.12);
+    /* Increased vertical padding (16px) and font size (1.1rem) */
+    padding: 16px 50px 16px 20px; 
+    font-size: 1.1rem; 
+    border-radius: 12px; /* Smoother rounded corners */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: rgba(255, 255, 255, 0.1);
     color: #fff;
+    transition: all 0.3s ease; /* Makes the focus effect smooth */
 }
 
 .inputBox input::placeholder{
@@ -73,17 +78,17 @@
 
 /* submit button INSIDE input */
 
-#submit{
+#submit {
     position: absolute;
-    right: 8px;
+    right: 15px;
     top: 50%;
     transform: translateY(-50%);
     cursor: pointer;
     opacity: 0.75;
+    padding: 5px;
 }
-
-#submit i{
-    font-size: 16px;
+#submit i {
+    font-size: 20px; /* Slightly larger icon to match box size */
     color: #fff;
 }
 
