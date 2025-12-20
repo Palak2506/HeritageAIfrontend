@@ -17,10 +17,13 @@ function Register() {
     const navigate = useNavigate();
 
     // Ensure this URL matches your backend setup
-    const REGISTER_URL = 'http://localhost:8080/api/auth/register'; 
+    const REGISTER_URL = `${import.meta.env.VITE_API_URL}/api/auth/register`;
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        console.log("REGISTER API URL:", REGISTER_URL);
+        console.log("REGISTER PAYLOAD:",{ email, password});3
+        
         setError('');
         setSuccess(false);
         setLoading(true);

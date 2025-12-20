@@ -15,11 +15,14 @@ function Login() {
     const { login } = useContext(AuthContext); // Get the global login function
     const navigate = useNavigate();
 
+    console.log("VITE_API_URL =", import.meta.env.VITE_API_URL);
     // Ensure this URL matches your backend setup (e.g., http://localhost:8080)
-    const LOGIN_URL = 'http://localhost:8080/api/auth/login'; 
+    const LOGIN_URL = `${import.meta.env.VITE_API_URL}/api/auth/login`;
 
     const handleSubmit = async (e) => {
         e.preventDefault(); // Prevent default form submission
+        console.log("LOGIN API URL:",LOGIN_URL);
+        console.log("LOGIN PAYLOAD:", { email, password});
         setError('');
         setLoading(true);
 
