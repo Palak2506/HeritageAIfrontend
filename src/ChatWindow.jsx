@@ -25,10 +25,12 @@ function ChatWindow() {
     if (!prompt.trim()) return;
 
     const userMessage = prompt.trim();
+    const token = localStorage.getItem("token");
 
     setLoading(true);
     setNewChat(false);
 
+    // show user message instantly
     setPrevChats(prev => [
       ...prev,
       { role: "user", content: userMessage }
@@ -41,13 +43,20 @@ function ChatWindow() {
         `${import.meta.env.VITE_API_URL}/api/chat`,
         {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`
+          },
           body: JSON.stringify({
             message: userMessage,
             threadId: currThreadId
           })
         }
       );
+
+      if (!response.ok) {
+        throw new Error("Chat request failed");
+      }
 
       const data = await response.json();
 
@@ -56,7 +65,7 @@ function ChatWindow() {
         { role: "assistant", content: data.reply }
       ]);
     } catch (err) {
-      console.error(err);
+      console.error("CHAT ERROR:", err);
     } finally {
       setLoading(false);
     }
@@ -64,7 +73,6 @@ function ChatWindow() {
 
   return (
     <div className="chatWindow">
-
       <div className="navbar">
         <h3>HeritageAI</h3>
         <div className="userIconDiv" onClick={() => setIsOpen(!isOpen)}>
@@ -76,7 +84,12 @@ function ChatWindow() {
         <div className="dropDown">
           <div onClick={() => navigate("/settings")}>Settings</div>
           <div onClick={() => navigate("/upgrade")}>Upgrade</div>
-          <div onClick={() => { logout(); navigate("/login"); }}>
+          <div
+            onClick={() => {
+              logout();
+              navigate("/login");
+            }}
+          >
             Logout
           </div>
         </div>
@@ -84,7 +97,7 @@ function ChatWindow() {
 
       <Chat />
 
-      {/* ✅ LOADER – centered above input */}
+      {/* Loader above input */}
       {loading && (
         <div className="chatLoader">
           <ScaleLoader color="#fff" height={18} />
@@ -108,7 +121,6 @@ function ChatWindow() {
           Heritage AI can make mistakes. Check important info.
         </p>
       </div>
-
     </div>
   );
 }

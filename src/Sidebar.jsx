@@ -4,7 +4,6 @@ import { MyContext } from "./MyContext.jsx";
 import { v1 as uuidv1 } from "uuid";
 import rajasthanLogo from "./assets/rajasthan.webp";
 
-
 function Sidebar() {
   const {
     allThreads,
@@ -17,12 +16,24 @@ function Sidebar() {
     setPrevChats,
   } = useContext(MyContext);
 
-  // Fetch all threads
+  const token = localStorage.getItem("token");
+
+  // ================= FETCH ALL THREADS =================
   const getAllThreads = async () => {
     try {
       const response = await fetch(
-        `${import.meta.env.VITE_API_URL}/api/thread`
+        `${import.meta.env.VITE_API_URL}/api/thread`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
       );
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch threads");
+      }
+
       const res = await response.json();
 
       const filteredData = res.map((thread) => ({
@@ -32,7 +43,7 @@ function Sidebar() {
 
       setAllThreads(filteredData);
     } catch (err) {
-      console.log(err);
+      console.error("THREAD FETCH ERROR:", err);
     }
   };
 
@@ -40,61 +51,74 @@ function Sidebar() {
     getAllThreads();
   }, [currThreadId]);
 
-  // Create new chat
+  // ================= CREATE NEW CHAT =================
   const createNewChat = () => {
     setNewChat(true);
     setPrompt("");
     setReply(null);
     setPrevChats([]);
-    setCurrThreadId(uuidv1()); // ✅ FIXED
+    setCurrThreadId(uuidv1());
   };
 
-  // Change active thread
+  // ================= CHANGE THREAD =================
   const changeThread = async (threadId) => {
     setCurrThreadId(threadId);
 
     try {
       const response = await fetch(
-        `${import.meta.env.VITE_API_URL}/api/thread/${threadId}`
+        `${import.meta.env.VITE_API_URL}/api/thread/${threadId}`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
       );
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch chat");
+      }
+
       const res = await response.json();
 
       setPrevChats(res);
       setNewChat(false);
       setReply(null);
     } catch (err) {
-      console.log(err);
+      console.error("THREAD LOAD ERROR:", err);
     }
   };
 
-  // Delete a thread
+  // ================= DELETE THREAD =================
   const deleteThread = async (threadId) => {
     try {
       const response = await fetch(
         `${import.meta.env.VITE_API_URL}/api/thread/${threadId}`,
-        { method: "DELETE" }
+        {
+          method: "DELETE",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
       );
 
-      const res = await response.json();
-      console.log(res);
+      if (!response.ok) {
+        throw new Error("Failed to delete thread");
+      }
 
-      // Update thread list
       setAllThreads((prev) =>
         prev.filter((thread) => thread.threadId !== threadId)
       );
 
-      // If deleted thread was active, reset chat
       if (threadId === currThreadId) {
         createNewChat();
       }
     } catch (err) {
-      console.log(err);
+      console.error("DELETE ERROR:", err);
     }
   };
 
   return (
     <section className="sidebar">
-      {/* New chat button */}
       <button onClick={createNewChat}>
         <img src={rajasthanLogo} alt="ChatAI logo" className="logo" />
         <span>
@@ -102,7 +126,6 @@ function Sidebar() {
         </span>
       </button>
 
-      {/* Chat history */}
       <ul className="history">
         {allThreads?.map((thread, idx) => (
           <li
@@ -124,7 +147,6 @@ function Sidebar() {
         ))}
       </ul>
 
-      {/* Footer */}
       <div className="sign">
         <p>By Palak Dwivedi &hearts;</p>
       </div>

@@ -135,10 +135,3 @@
 }
 
 
-.your-question-bubble-class {
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-    word-break: break-word;
-    flex-shrink: 0; /* This prevents the flexbox from squishing the item */
-    max-width: 80%; /* Ensures it doesn't take the whole screen width */
-}
