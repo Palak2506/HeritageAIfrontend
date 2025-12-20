@@ -30,12 +30,7 @@
 
 /* ================= CHAT AREA ================= */
 
-.chats{
-    flex: 1;
-    width: 100%;
-    display: flex;
-    justify-content: center;
-}
+
 
 /* ================= INPUT ================= */
 .chatInput {
@@ -137,4 +132,13 @@
     justify-content: center;
     margin-bottom: 10px; /* space above input */
     pointer-events: none;
+}
+
+
+.your-question-bubble-class {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    flex-shrink: 0; /* This prevents the flexbox from squishing the item */
+    max-width: 80%; /* Ensures it doesn't take the whole screen width */
 }

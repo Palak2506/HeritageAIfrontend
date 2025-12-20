@@ -7,8 +7,6 @@ import "highlight.js/styles/github-dark.css";
 
 function Chat() {
   const { newChat, prevChats } = useContext(MyContext);
-  
-
 
   return (
     <>
@@ -20,20 +18,26 @@ function Chat() {
       )}
 
       <div className="chats">
-        {prevChats.map((chat, idx) => (
-          <div
-            key={idx}
-            className={chat.role === "user" ? "userDiv" : "gptDiv"}
-          >
-            {chat.role === "user" ? (
-              <p className="userMessage">{chat.content}</p>
-            ) : (
-              <ReactMarkdown rehypePlugins={[rehypeHighlight]}>
-                {chat.content}
-              </ReactMarkdown>
-            )}
-          </div>
-        ))}
+        {prevChats.map((chat, idx) => {
+          // group messages safely
+          return (
+            <div key={idx} className="chatBlock">
+              {chat.role === "user" && (
+                <div className="userDiv">
+                  <p className="userMessage">{chat.content}</p>
+                </div>
+              )}
+
+              {chat.role === "assistant" && (
+                <div className="gptDiv">
+                  <ReactMarkdown rehypePlugins={[rehypeHighlight]}>
+                    {chat.content}
+                  </ReactMarkdown>
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
     </>
   );

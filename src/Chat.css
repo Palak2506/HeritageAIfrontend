@@ -11,12 +11,11 @@
     gap: 24px;
 }
 
-/* --- USER QUESTION --- */
+/* ---------- USER MESSAGE ---------- */
 .userDiv {
     display: flex;
     justify-content: flex-end;
     width: 100%;
-    scroll-margin-top: 24px;
 }
 
 .userMessage {
@@ -27,29 +26,32 @@
     color: white;
     font-size: 1rem;
     line-height: 1.4;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
 
-    word-wrap: break-word;
+    word-break: break-word;
     white-space: pre-wrap;
 }
 
+/* ---------- AI MESSAGE ---------- */
 .gptDiv {
     align-self: flex-start;
     max-width: 80%;
-    margin-left: 12%;          /* ✅ FIX: margin instead of padding */
+    width: auto;
+
     text-align: left;
     font-size: 1rem;
     color: #ececec;
     line-height: 1.6;
-}
 
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
 
 /* Markdown spacing */
 .gptDiv p {
     margin-bottom: 1.2rem;
 }
 
-/* --- CODE & FORMATTING --- */
+/* Code blocks */
 .hljs {
     border-radius: 10px;
 }
@@ -61,7 +63,7 @@ pre {
     border-radius: 8px;
 }
 
-/* Empty-state heading */
+/* Empty state heading */
 h2 {
     text-align: center;
     color: #fff;
