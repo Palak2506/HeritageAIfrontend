@@ -11,7 +11,7 @@
     gap: 24px;
 }
 
-/* ---------- USER MESSAGE ---------- */
+
 .userDiv {
     display: flex;
     justify-content: flex-end;
@@ -31,7 +31,6 @@
     white-space: pre-wrap;
 }
 
-/* ---------- AI MESSAGE ---------- */
 .gptDiv {
     align-self: flex-start;
     max-width: 80%;
@@ -46,12 +45,12 @@
     overflow-wrap: break-word;
 }
 
-/* Markdown spacing */
+
 .gptDiv p {
     margin-bottom: 1.2rem;
 }
 
-/* Code blocks */
+
 .hljs {
     border-radius: 10px;
 }
@@ -63,7 +62,7 @@ pre {
     border-radius: 8px;
 }
 
-/* Empty state heading */
+
 h2 {
     text-align: center;
     color: #fff;

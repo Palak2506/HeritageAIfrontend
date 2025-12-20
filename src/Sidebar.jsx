@@ -18,7 +18,7 @@ function Sidebar() {
 
   const token = localStorage.getItem("token");
 
-  // ================= FETCH ALL THREADS =================
+ 
   const getAllThreads = async () => {
     try {
       const response = await fetch(
@@ -51,7 +51,7 @@ function Sidebar() {
     getAllThreads();
   }, [currThreadId]);
 
-  // ================= CREATE NEW CHAT =================
+  
   const createNewChat = () => {
     setNewChat(true);
     setPrompt("");
@@ -60,7 +60,7 @@ function Sidebar() {
     setCurrThreadId(uuidv1());
   };
 
-  // ================= CHANGE THREAD =================
+  
   const changeThread = async (threadId) => {
     setCurrThreadId(threadId);
 
@@ -88,7 +88,7 @@ function Sidebar() {
     }
   };
 
-  // ================= DELETE THREAD =================
+ 
   const deleteThread = async (threadId) => {
     try {
       const response = await fetch(

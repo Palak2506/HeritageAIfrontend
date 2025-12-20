@@ -30,7 +30,7 @@ function ChatWindow() {
     setLoading(true);
     setNewChat(false);
 
-    // show user message instantly
+   
     setPrevChats(prev => [
       ...prev,
       { role: "user", content: userMessage }

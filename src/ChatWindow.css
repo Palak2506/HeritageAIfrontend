@@ -6,7 +6,7 @@
     flex-direction: column;
 }
 
-/* ================= NAVBAR ================= */
+
 
 .navbar{
     width: 100%;
@@ -28,21 +28,21 @@
     color: white;
 }
 
-/* ================= CHAT AREA ================= */
 
 
 
-/* ================= INPUT ================= */
+
+
 .chatInput {
     width: 100%;
-    padding: 12px 0 24px; /* Added more bottom padding for spacing */
+    padding: 12px 0 24px; 
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
 .inputBox {
-    /* Changed from 420px to a flexible percentage with a max-width */
+   
     width: 90%; 
     max-width: 800px; 
     position: relative;
@@ -52,14 +52,14 @@
 
 .inputBox input {
     width: 100%;
-    /* Increased vertical padding (16px) and font size (1.1rem) */
+   
     padding: 16px 50px 16px 20px; 
     font-size: 1.1rem; 
-    border-radius: 12px; /* Smoother rounded corners */
+    border-radius: 12px; 
     border: 1px solid rgba(255, 255, 255, 0.2);
     background-color: rgba(255, 255, 255, 0.1);
     color: #fff;
-    transition: all 0.3s ease; /* Makes the focus effect smooth */
+    transition: all 0.3s ease; 
 }
 
 .inputBox input::placeholder{
@@ -71,7 +71,7 @@
     border-color: #fff;
 }
 
-/* submit button INSIDE input */
+
 
 #submit {
     position: absolute;
@@ -83,7 +83,7 @@
     padding: 5px;
 }
 #submit i {
-    font-size: 20px; /* Slightly larger icon to match box size */
+    font-size: 20px; 
     color: #fff;
 }
 
@@ -91,7 +91,7 @@
     opacity: 1;
 }
 
-/* ================= INFO ================= */
+
 
 .info{
     font-size: 0.75rem;
@@ -100,7 +100,6 @@
     margin-top: 6px;
 }
 
-/* ================= DROPDOWN ================= */
 
 .dropDown{
     position: absolute;
@@ -124,13 +123,13 @@
 }
 
 
-/* ================= LOADER ================= */
+
 
 .chatLoader{
     width: 100%;
     display: flex;
     justify-content: center;
-    margin-bottom: 10px; /* space above input */
+    margin-bottom: 10px; 
     pointer-events: none;
 }
 

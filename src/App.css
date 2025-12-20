@@ -1,14 +1,14 @@
 * {
    color: #ececec;
    font-family: Robota, 'Open Sans','Helvetica Neue', sans-serif;
-   /* overflow: hidden; */
+  
 }
 
 body, html {
     margin: 0;
     padding: 0;
     height: 100%;
-    overflow: hidden; /* This stops the "whole page" from moving */
+    overflow: hidden; 
 }
 
 body{

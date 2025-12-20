@@ -1,4 +1,3 @@
-// src/MainChatApp.jsx (Create this new file)
 
 import React, { useState } from 'react';
 import Sidebar from "./Sidebar.jsx";
@@ -8,7 +7,6 @@ import {v1 as uuidv1} from "uuid";
 import './App.css'; 
 
 function MainChatApp() {
-  // Retain all your original state management here
   const[prompt, setPrompt] = useState("");
   const[reply, setReply] = useState(null);
   const[currThreadId, setCurrThreadId] = useState(uuidv1());

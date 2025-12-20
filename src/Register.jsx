@@ -1,22 +1,20 @@
-// src/Register.jsx (Full Implementation)
-
 import React, { useState, useContext } from 'react';
-import { AuthContext } from './AuthContext'; // To handle automatic login after registration
+import { AuthContext } from './AuthContext'; 
 import { useNavigate } from 'react-router-dom';
 
 function Register() {
-    // 1. State for form inputs and status
+    
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
     const [success, setSuccess] = useState(false);
 
-    // 2. Context and Router hooks
-    const { login } = useContext(AuthContext); // Use login to instantly log in the new user
+  
+    const { login } = useContext(AuthContext); 
     const navigate = useNavigate();
 
-    // Ensure this URL matches your backend setup
+   
     const REGISTER_URL = `${import.meta.env.VITE_API_URL}/api/auth/register`;
 
     const handleSubmit = async (e) => {
@@ -29,7 +27,7 @@ function Register() {
         setLoading(true);
 
         try {
-            // 3. API Call to your Node.js backend
+            
            const response = await fetch(
   `${import.meta.env.VITE_API_URL}/api/auth/register`,
   {
@@ -44,16 +42,16 @@ function Register() {
             const data = await response.json();
 
             if (response.ok) {
-                // 4. Success: Automatically log in the user
+              
                 login(data.token, data.user); 
                 setSuccess(true);
                 
-                // 5. Redirect to the protected chat page after a small delay
+                
                 setTimeout(() => {
                     navigate('/'); 
                 }, 1000); 
             } else {
-                // 6. Failure: Display error message (e.g., User already exists)
+               
                 setError(data.msg || 'Registration failed. Please try a different email.');
             }
         } catch (err) {
@@ -105,7 +103,7 @@ function Register() {
 
 export default Register;
 
-// --- Minimal inline styles (same style as login) ---
+
 const registerStyles = {
     container: {
         display: 'flex',

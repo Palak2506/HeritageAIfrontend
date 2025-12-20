@@ -19,7 +19,7 @@ function Chat() {
 
       <div className="chats">
         {prevChats.map((chat, idx) => {
-          // group messages safely
+         
           return (
             <div key={idx} className="chatBlock">
               {chat.role === "user" && (
@@ -38,6 +38,7 @@ function Chat() {
             </div>
           );
         })}
+    
       </div>
     </>
   );

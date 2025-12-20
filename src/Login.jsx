@@ -1,33 +1,32 @@
-// src/Login.jsx (Full Implementation)
 
 import React, { useState, useContext } from 'react';
-import { AuthContext } from './AuthContext'; // To get the login function
-import { useNavigate } from 'react-router-dom'; // To redirect after login
+import { AuthContext } from './AuthContext'; 
+import { useNavigate } from 'react-router-dom'; 
 
 function Login() {
-    // 1. State for form inputs and status
+    
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
 
-    // 2. Context and Router hooks
-    const { login } = useContext(AuthContext); // Get the global login function
+    
+    const { login } = useContext(AuthContext); 
     const navigate = useNavigate();
 
     console.log("VITE_API_URL =", import.meta.env.VITE_API_URL);
-    // Ensure this URL matches your backend setup (e.g., http://localhost:8080)
+    
     const LOGIN_URL = `${import.meta.env.VITE_API_URL}/api/auth/login`;
 
     const handleSubmit = async (e) => {
-        e.preventDefault(); // Prevent default form submission
+        e.preventDefault(); 
         console.log("LOGIN API URL:",LOGIN_URL);
         console.log("LOGIN PAYLOAD:", { email, password});
         setError('');
         setLoading(true);
 
         try {
-            // 3. API Call to your Node.js backend
+           
             const response = await fetch(LOGIN_URL, {
                 method: 'POST',
                 headers: {
@@ -39,13 +38,13 @@ function Login() {
             const data = await response.json();
 
             if (response.ok) {
-                // 4. Success: Use the global login function
+              
                 login(data.token, data.user); 
                 
-                // 5. Redirect to the protected chat page (which is the root path "/")
+               
                 navigate('/'); 
             } else {
-                // 6. Failure: Display error message from backend
+                
                 setError(data.msg || 'Login failed. Please check your credentials.');
             }
         } catch (err) {
@@ -97,7 +96,7 @@ function Login() {
 
 export default Login;
 
-// --- Minimal inline styles (use your own CSS file for proper styling) ---
+
 const loginStyles = {
     container: {        
         display: 'flex',
