@@ -127,3 +127,14 @@
     background-color: rgba(180,180,180,0.1);
     cursor: pointer;
 }
+
+
+/* ================= LOADER ================= */
+
+.chatLoader{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px; /* space above input */
+    pointer-events: none;
+}

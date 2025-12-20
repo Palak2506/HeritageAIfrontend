@@ -84,9 +84,13 @@ function ChatWindow() {
 
       <Chat />
 
-      <ScaleLoader color="#fff" loading={loading} />
+      {/* ✅ LOADER – centered above input */}
+      {loading && (
+        <div className="chatLoader">
+          <ScaleLoader color="#fff" height={18} />
+        </div>
+      )}
 
-      {/* ✅ FIXED INPUT STRUCTURE */}
       <div className="chatInput">
         <div className="inputBox">
           <input
