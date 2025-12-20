@@ -29,7 +29,6 @@ function ChatWindow() {
     setLoading(true);
     setNewChat(false);
 
-    // ✅ show user message instantly
     setPrevChats(prev => [
       ...prev,
       { role: "user", content: userMessage }
@@ -65,6 +64,7 @@ function ChatWindow() {
 
   return (
     <div className="chatWindow">
+
       <div className="navbar">
         <h3>HeritageAI</h3>
         <div className="userIconDiv" onClick={() => setIsOpen(!isOpen)}>
@@ -86,15 +86,25 @@ function ChatWindow() {
 
       <ScaleLoader color="#fff" loading={loading} />
 
+      {/* ✅ FIXED INPUT STRUCTURE */}
       <div className="chatInput">
-        <input
-          value={prompt}
-          placeholder="Ask anything"
-          onChange={e => setPrompt(e.target.value)}
-          onKeyDown={e => e.key === "Enter" && getReply()}
-        />
-        <button onClick={getReply}>➤</button>
+        <div className="inputBox">
+          <input
+            value={prompt}
+            placeholder="Ask anything"
+            onChange={e => setPrompt(e.target.value)}
+            onKeyDown={e => e.key === "Enter" && getReply()}
+          />
+          <div id="submit" onClick={getReply}>
+            <i className="fa-solid fa-paper-plane"></i>
+          </div>
+        </div>
+
+        <p className="info">
+          Heritage AI can make mistakes. Check important info.
+        </p>
       </div>
+
     </div>
   );
 }
