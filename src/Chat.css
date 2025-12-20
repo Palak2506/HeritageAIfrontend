@@ -16,6 +16,7 @@
     display: flex;
     justify-content: flex-end;
     width: 100%;
+    scroll-margin-top: 24px;
 }
 
 .userMessage {
@@ -32,16 +33,16 @@
     white-space: pre-wrap;
 }
 
-/* --- AI ANSWER --- */
 .gptDiv {
     align-self: flex-start;
-    max-width: 80%;              /* ✅ instead of width */
-    padding-left: 12%;           /* ✅ visual indent WITHOUT layout break */
+    max-width: 80%;
+    margin-left: 12%;          /* ✅ FIX: margin instead of padding */
     text-align: left;
     font-size: 1rem;
     color: #ececec;
     line-height: 1.6;
 }
+
 
 /* Markdown spacing */
 .gptDiv p {
