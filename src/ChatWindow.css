@@ -6,7 +6,6 @@
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
-    text-align: center;
 }
 
 /* navbar */
@@ -37,77 +36,56 @@
     cursor: pointer;
 }
 
-/* ========================= */
-/* CHAT INPUT – CHATGPT STYLE */
-/* ========================= */
+/* ===================== */
+/* SMALL BASIC INPUT BOX */
+/* ===================== */
 
 .chatInput{
     width: 100%;
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    flex-shrink: 0;
-    padding-bottom: 0.8rem;
+    justify-content: center;
+    padding-bottom: 1rem;
 }
 
 .inputBox{
-    width: 100%;
-    max-width: 720px;
+    width: 420px;              /* 👈 SMALL WIDTH */
     position: relative;
-    display: flex;
-    align-items: center;
 }
 
 input{
     width: 100%;
-    border: none;
-    background-color: rgba(255, 255, 255, 0.14);
-    padding: 12px 44px 12px 18px;   /* compact */
-    font-size: 0.95rem;
-    border-radius: 999px;          /* pill shape */
-    box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+    padding: 10px 42px 10px 14px;
+    font-size: 0.9rem;
+    border-radius: 6px;        /* 👈 BASIC RECTANGLE */
+    border: 1px solid #444;
+    background-color: rgba(255,255,255,0.12);
     color: #fff;
-}
-
-input::placeholder{
-    color: rgba(255,255,255,0.6);
 }
 
 input:focus{
     outline: none;
-    box-shadow: 0 0 0 2px rgba(0,0,0,0.6);
+    border-color: #000;
 }
 
-/* send button inside input */
+/* submit button */
 
 #submit{
     position: absolute;
     right: 8px;
-    height: 30px;
-    width: 30px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    top: 50%;
+    transform: translateY(-50%);
     cursor: pointer;
-    background-color: rgba(0,0,0,0.8);
-    transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
 #submit i{
-    color: white;
-    font-size: 14px;
-}
-
-#submit:hover{
-    background-color: black;
-    transform: scale(1.05);
+    color: black;
+    font-size: 16px;
 }
 
 .info{
     font-size: 0.75rem;
-    padding: 0.4rem;
     color: #b4b4b4;
+    text-align: center;
 }
 
 /* dropdown */
@@ -120,24 +98,16 @@ input:focus{
     background-color: #323232;
     padding: 0.3rem 0.5rem;
     border-radius: 6px;
-    text-align: left;
     z-index: 1000;
-    box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .dropDownItem{
     font-size: 0.9rem;
-    margin: 0.3rem 0rem;
-    padding: 0.5rem 0.2rem;
-}
-
-.dropDownItem i{
-    font-size: 1.4rem;
+    padding: 0.5rem;
 }
 
 .dropDownItem:hover{
-    background-color: rgba(180, 180, 180, 0.1);
-    border-radius: 6px;
+    background-color: rgba(180,180,180,0.1);
     cursor: pointer;
 }
 
@@ -153,16 +123,13 @@ input:focus{
 .userDiv,
 .gptDiv{
     max-width: 75%;
-    word-wrap: break-word;
     line-height: 1.6;
 }
 
 .userDiv{
     align-self: flex-end;
-    text-align: left;
 }
 
 .gptDiv{
     align-self: flex-start;
-    text-align: left;
 }
